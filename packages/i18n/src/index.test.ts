@@ -78,7 +78,7 @@ describe("translations", () => {
   it("translates independent review evidence and delegated work without overstating acceptance", () => {
     const russian = createTranslator("ru");
     expect(russian("agentReview.noFindings")).toContain("не означает");
-    expect(russian("agentReview.noPass")).toContain("не означает");
+    expect(russian("agentReview.noPass")).toContain("а не общее заключение");
     expect(russian("agentReview.historyNotWorkspaceProof")).toContain("не доказывают");
     expect(russian("agentReview.coverage", { files: 4, findings: 2 })).toContain("4");
     expect(russian("agentWork.planHint")).toContain("без изменения файлов");
