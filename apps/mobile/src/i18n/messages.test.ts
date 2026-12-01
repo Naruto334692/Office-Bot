@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { en, formatText, ru, zh } from "./messages.ts";
+import nativeRu from "../../locales/ru.json" with { type: "json" };
 
 describe("mobile translations", () => {
   it("keeps every phone message key available in Russian", () => {
@@ -8,6 +9,21 @@ describe("mobile translations", () => {
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
       expect(ru[key].trim()).not.toBe("");
       expect(ru[key].match(/\{\w+\}/g)?.sort()).toEqual(en[key].match(/\{\w+\}/g)?.sort());
+    }
+  });
+
+  it("ships localized Russian iOS permission purpose strings", () => {
+    const expected = [
+      "NSCameraUsageDescription",
+      "NSFaceIDUsageDescription",
+      "NSLocalNetworkUsageDescription",
+      "NSPhotoLibraryAddUsageDescription",
+      "NSPhotoLibraryUsageDescription",
+    ].sort();
+    expect(Object.keys(nativeRu.ios).sort()).toEqual(expected);
+    for (const value of Object.values(nativeRu.ios)) {
+      expect(value.trim()).not.toBe("");
+      expect(value).not.toContain(" / ");
     }
   });
 
