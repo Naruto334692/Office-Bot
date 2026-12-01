@@ -976,6 +976,22 @@ export const mobileRu: Partial<Record<MobileKey, string>> = {
   gpNoResult: "Результата пока нет.",
   gpResultLoading: "Загрузка результата…",
 
+
+  // System share sheet and content handoff.
+  shareTitle: "Поделиться с Pi Bot",
+  shareTo: "Отправить в",
+  shareNote: "Добавить комментарий (необязательно)",
+  shareSend: "Отправить",
+  shareFiles: "Файлов: {count}",
+  shareSkipped: "Пропущено файлов: {count} (неподдерживаемые типы или превышен лимит размера). Поддерживаются изображения, PDF, Office и текстовые файлы размером до 20 МБ каждый.",
+  shareQueued: "Добавлено в очередь отправки. Файлы будут отправлены, когда компьютер появится в сети.",
+  shareSent: "Отправлено",
+  shareNoTopic: "Сначала откройте этот чат хотя бы один раз при подключении к сети.",
+  shareEmpty: "Нет данных для отправки.",
+  sharePreparing: "Подготовка к отправке…",
+  shareFailed: "Не удалось отправить. Повторите попытку.",
+  shareNoChats: "Чатов пока нет",
+
 };
 
 export const androidRu: Partial<Record<MobileKey, string>> = {
