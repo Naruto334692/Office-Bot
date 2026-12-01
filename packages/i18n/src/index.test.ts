@@ -74,6 +74,40 @@ describe("translations", () => {
     expect(russian("execution.inputUncertain")).toContain("не подтверждено");
   });
 
+
+  it("translates independent review evidence and delegated work without overstating acceptance", () => {
+    const russian = createTranslator("ru");
+    expect(russian("agentReview.noFindings")).toContain("не означает");
+    expect(russian("agentReview.noPass")).toContain("не означает");
+    expect(russian("agentReview.historyNotWorkspaceProof")).toContain("не доказывают");
+    expect(russian("agentReview.coverage", { files: 4, findings: 2 })).toContain("4");
+    expect(russian("agentWork.planHint")).toContain("без изменения файлов");
+    expect(russian("agentWork.interrupted")).toContain("мог изменить файлы");
+    expect(russian("agentWork.proofNote")).toContain("не считаются пройденными");
+    expect(russian("agentWork.workspaceUnavailable")).toContain("Git-репозиторий");
+    expect(russian("agentWork.restoreSelected", { count: 3 })).toContain("3");
+  });
+
+  it("keeps explicit confirmation and no-automatic-retry language in drafts and search", () => {
+    const russian = createTranslator("ru");
+    expect(russian("draft.calendar.confirmation")).toContain("подтвердите");
+    expect(russian("draft.calendar.status.unknown")).toContain("автоматической повторной попытки не будет");
+    expect(russian("draft.status.unknown")).toContain("автоматической повторной отправки не будет");
+    expect(russian("draft.error.uncertain")).toContain("не отправить повторно");
+    expect(russian("draft.calendar.userNote", { name: "Личный" })).toContain("Личный");
+    expect(russian("search.disclosure", { provider: "Bing" })).toContain("Bing");
+    expect(russian("search.note")).toContain("подтвердить");
+    expect(russian("capabilities.builtinOverlap", { capabilities: "Файлы" })).toContain("Файлы");
+  });
+
+  it("translates the desktop setup lifecycle and tool names", () => {
+    const russian = createTranslator("ru");
+    expect(russian("setup.disconnected")).toContain("Фоновая служба отключена");
+    expect(russian("tool.web_search")).toBe("Поиск в интернете");
+    expect(russian("tool.connector_call")).toContain("подключённого приложения");
+    expect(russian("tool.calendar_create_event")).toContain("календаря");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
