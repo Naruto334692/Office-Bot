@@ -72,6 +72,22 @@ describe("mobile translations", () => {
     expect(ru.todosFoot).toContain("не создают автоматические напоминания");
   });
 
+
+  it("translates chat controls and group execution plans without changing safety semantics", () => {
+    expect(ru.folderRunnerOffline).toContain("{name}");
+    expect(ru.folderHint).toContain("со следующего сообщения");
+    expect(ru.restoreHint).toContain("подтвердите");
+    expect(ru.unlockYolo).toContain("Разблокируйте");
+    expect(ru.yoloAskHint).toContain("Опасные действия");
+    expect(ru.yoloAskHint).toContain("по-прежнему");
+    expect(ru.modePlanHint).toContain("ничего не изменяя");
+    expect(ru.gpChip).toContain("{done}/{total}");
+    expect(ru.gpNeedsYouHint).toContain("{title}");
+    expect(ru.gpNeedsYouHint).toContain("{name}");
+    expect(ru.gpContinueHint).toContain("не выполняя действия повторно");
+    expect(ru.gpPlanStoppedBudget).toContain("бюджет исчерпан");
+  });
+
   it("translates mobile file previews and browser takeover controls", () => {
     expect(ru.fileMissing).toContain("Файл");
     expect(formatText(ru.fileLoadingPercent, { percent: 42 })).toBe("Получение файла с компьютера… 42%");
