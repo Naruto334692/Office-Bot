@@ -61,6 +61,17 @@ describe("mobile translations", () => {
     expect(ru.phoneDataFallbackHint).toContain("последние 10 минут");
   });
 
+
+  it("translates attachment limits, pending sends and to-do synchronization", () => {
+    expect(ru.attachFilesHint).toContain("20 МБ");
+    expect(ru.attachSkipped).toContain("32 МБ");
+    expect(ru.pendingReconnecting).toContain("по порядку");
+    expect(ru.approvalNotSent).toContain("проверено состояние на компьютере");
+    expect(ru.todoOffline).toContain("синхронизированы");
+    expect(ru.todoDroppedChanged).toContain("версия с компьютера");
+    expect(ru.todosFoot).toContain("не создают автоматические напоминания");
+  });
+
   it("translates mobile file previews and browser takeover controls", () => {
     expect(ru.fileMissing).toContain("Файл");
     expect(formatText(ru.fileLoadingPercent, { percent: 42 })).toBe("Получение файла с компьютера… 42%");
