@@ -46,6 +46,21 @@ describe("mobile translations", () => {
     );
   });
 
+
+  it("translates device pairing, runner scopes, offline controls and phone-data privacy copy", () => {
+    expect(ru.pairTitle).toBe("Подключить компьютер");
+    expect(ru.pathRelayHint).toContain("зашифрованные данные");
+    expect(ru.relayHint).toContain("не может прочитать");
+    expect(ru.endpointsScopeHint).toContain("область доступа");
+    expect(ru.endpointsUncertain).toContain("Проверьте его");
+    expect(ru.offlineRunnerAuthorizationUntil).toContain("{date}");
+    expect(ru.offlineRunnerNoAuthorization).toContain("синхрониз");
+    expect(ru.offlineLedgerHint).toContain("не сохраняется");
+    expect(ru.phoneDataMediaHint).toContain("Координаты местоположения не передаются");
+    expect(ru.phoneDataSmsHint).toContain("последние четыре цифры");
+    expect(ru.phoneDataFallbackHint).toContain("последние 10 минут");
+  });
+
   it("translates mobile file previews and browser takeover controls", () => {
     expect(ru.fileMissing).toContain("Файл");
     expect(formatText(ru.fileLoadingPercent, { percent: 42 })).toBe("Получение файла с компьютера… 42%");
