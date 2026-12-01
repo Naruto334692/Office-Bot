@@ -88,6 +88,16 @@ describe("mobile translations", () => {
     expect(ru.gpPlanStoppedBudget).toContain("бюджет исчерпан");
   });
 
+
+  it("translates the system share sheet and queued handoff", () => {
+    expect(ru.shareTitle).toBe("Поделиться с Pi Bot");
+    expect(ru.shareFiles).toContain("{count}");
+    expect(ru.shareSkipped).toContain("20 МБ");
+    expect(ru.shareQueued).toContain("очередь отправки");
+    expect(ru.shareNoTopic).toContain("при подключении к сети");
+    expect(ru.shareFailed).toContain("Повторите попытку");
+  });
+
   it("translates mobile file previews and browser takeover controls", () => {
     expect(ru.fileMissing).toContain("Файл");
     expect(formatText(ru.fileLoadingPercent, { percent: 42 })).toBe("Получение файла с компьютера… 42%");
