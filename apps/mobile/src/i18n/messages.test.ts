@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { en, formatText, ru, zh } from "./messages.ts";
+
+describe("mobile translations", () => {
+  it("keeps every phone message key available in Russian", () => {
+    expect(Object.keys(ru).sort()).toEqual(Object.keys(en).sort());
+    expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort());
+    for (const key of Object.keys(en) as (keyof typeof en)[]) {
+      expect(ru[key].trim()).not.toBe("");
+      expect(ru[key].match(/\{\w+\}/g)?.sort()).toEqual(en[key].match(/\{\w+\}/g)?.sort());
+    }
+  });
+
+  it("uses Russian copy for the phone navigation and display settings", () => {
+    expect(ru.chat).toBe("Чаты");
+    expect(ru.languageTitle).toBe("Язык");
+    expect(ru.langRu).toBe("Русский");
+    expect(ru.followSystem).toBe("Как в системе");
+  });
+
+  it("translates mobile approvals, offline execution and run history", () => {
+    expect(ru.approvalsEmpty).toBe("Нет запросов на подтверждение");
+    expect(ru.offlineRunnerOnceOnly).toContain("не могут заменить подтверждение");
+    expect(ru.offlineRunnerAuthorizationUntil).toContain("{date}");
+    expect(ru.yoloAskHint).toContain("Опасные действия");
+    expect(ru.recordLogLimit).toContain("1 МБ");
+    expect(ru.noRoutines).toContain("последние 3 дня");
+    expect(formatText(ru.approvalsCount, { count: 2 })).toBe("Ожидают вашего решения: 2");
+  });
+
+  it("uses Android-specific Russian confirmation wording", async () => {
+    const { androidRu } = await import("./sections/russian.ts");
+    expect(androidRu.faceTitle).toContain("отпечатком пальца");
+    expect(androidRu.restoreHint).toContain("кодом блокировки");
+    expect(androidRu.widenNote).toContain("отпечаток пальца");
+  });
+
+  it("falls back to English for a section not yet translated", () => {
+    expect(ru.offlineEntryTitle).toBe(en.offlineEntryTitle);
+  });
+
+  it("formats Russian placeholders without changing the catalog", () => {
+    expect(formatText(ru.newMessages, { count: 3 })).toBe("Новых сообщений: 3");
+    expect(formatText(ru.homeWaiting, { greet: "Доброе утро", count: 2 })).toBe(
+      "Доброе утро, вас ждёт задач: 2",
+    );
+  });
+
+  it("translates mobile file previews and browser takeover controls", () => {
+    expect(ru.fileMissing).toContain("Файл");
+    expect(formatText(ru.fileLoadingPercent, { percent: 42 })).toBe("Получение файла с компьютера… 42%");
+    expect(ru.browserTitle).toBe("Браузер бота");
+    expect(ru.browserTakeover).toBe("Перехватить управление");
+    expect(ru.browserTypeSecure).toContain("не сохраняется");
+  });
+});
