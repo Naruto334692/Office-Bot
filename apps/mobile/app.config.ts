@@ -50,6 +50,8 @@ export default {
   ...(expoOwner ? { owner: expoOwner } : {}),
   version,
   scheme: "pibot-mobile",
+  // The selected app language is also advertised to iOS and Android system settings.
+  locales: { ru: "./locales/ru.json" },
   // Generated from the desktop logo source: apps/desktop/scripts/icons/gen-mobile-icons.ts.
   icon: "./assets/icon.png",
   userInterfaceStyle: "automatic",
@@ -73,7 +75,15 @@ export default {
     ["expo-camera", { cameraPermission: nativePermissions.camera, recordAudioAndroid: false }],
     "expo-secure-store",
     ["expo-local-authentication", { faceIDPermission: nativePermissions.unlock }],
-    "expo-localization",
+    [
+      "expo-localization",
+      {
+        supportedLocales: {
+          ios: ["en", "zh-Hans", "ru"],
+          android: ["en", "zh", "ru"],
+        },
+      },
+    ],
     [
       "expo-notifications",
       { enableRemoteNotifications: iosPush, enableBackgroundRemoteNotifications: iosPush },
@@ -122,7 +132,10 @@ export default {
   ],
   // Reverse of the official domain pibot.space.
   ios: {
-    infoPlist: { NSLocalNetworkUsageDescription: nativePermissions.localNetwork },
+    infoPlist: {
+      NSLocalNetworkUsageDescription: nativePermissions.localNetwork,
+      CFBundleAllowMixedLocalizations: true,
+    },
     supportsTablet: true,
     bundleIdentifier: "space.pibot.mobile",
     buildNumber: String(buildNumber),
