@@ -263,6 +263,28 @@ describe("translations", () => {
     expect(russian("computerHandoff.result.cancelled")).toContain("карточка отменена");
   });
 
+
+  it("translates external agents while preserving sandbox and Windows warnings", () => {
+    const russian = createTranslator("ru");
+    expect(russian("externalAgents.privacyNote")).toContain("не читаются");
+    expect(russian("externalAgents.create.accountValue", { name: "Agent", vendor: "Vendor" })).toContain("не сохраняет");
+    expect(russian("externalAgents.create.runSandbox")).toContain("песочнице Pi Bot");
+    expect(russian("externalAgents.create.runWindows")).toContain("непосредственно на этом компьютере");
+    expect(russian("externalAgents.windows.band")).toContain("нет командной песочницы");
+    expect(russian("externalAgents.unisolated.note")).toContain("за пределами песочницы Pi Bot");
+    expect(russian("externalAgents.create.localPorts")).toContain("другим локальным службам");
+  });
+
+  it("keeps external agent credentials, model selection and retry status clear", () => {
+    const russian = createTranslator("ru");
+    expect(russian("externalAgents.memory.note")).toContain("По умолчанию");
+    expect(russian("externalAgents.session.modelRefusedAtStart", { name: "Agent", id: "model-x" })).toContain("model-x");
+    expect(russian("externalAgents.status.login", { name: "Agent", command: "agent login" })).toContain("agent login");
+    expect(russian("errors.agent_rate_limited")).toContain("не будет отправлен автоматически повторно");
+    expect(russian("errors.agent_unconfirmed")).toContain("без изоляции");
+    expect(russian("externalAgents.receipt.approvalsValue", { asked: 3, allowed: 2, denied: 1 })).toContain("разрешено: 2");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
