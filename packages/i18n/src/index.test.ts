@@ -151,6 +151,19 @@ describe("translations", () => {
     expect(russian("teach.resumeRecording", { name: "Pi", count: 7 })).toContain("7");
   });
 
+
+  it("translates workflow contracts, pre-checks and budget limits accurately", () => {
+    const russian = createTranslator("ru");
+    expect(russian("workflows.precheck.title")).toContain("Запрос к модели не выполнялся");
+    expect(russian("workflows.warning.no_acceptance")).toContain("проверка результата выполняться не будет");
+    expect(russian("workflows.cap.optional")).toContain("увеличить бюджет");
+    expect(russian("workflows.cap.invalid", { cap: "5.00" })).toContain("5.00");
+    expect(russian("workflows.error.workflow_budget_above_contract")).toContain("не может превышать");
+    expect(russian("workflows.editor.modelRule")).toContain("только чтение");
+    expect(russian("workflows.editor.saveUnknown")).toContain("не создаст дубликат");
+    expect(russian("workflows.outsideFolder")).toContain("только в режиме чтения");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
