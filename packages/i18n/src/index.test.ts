@@ -196,6 +196,19 @@ describe("translations", () => {
     expect(russian("routines.resumeRun.unavailable")).toContain("только для неудачных");
   });
 
+
+  it("translates connections and imports while preserving local-only and access boundaries", () => {
+    const russian = createTranslator("ru");
+    expect(russian("connections.empty.body")).toContain("ничего не загружает в сеть");
+    expect(russian("connections.preview.note")).toContain("только после подтверждения");
+    expect(russian("connections.dialog.footer")).toContain("не получат доступ");
+    expect(russian("connections.tokens.replaceNote", { connection: "Notion" })).toContain("Notion");
+    expect(russian("connections.skill.deleteConfirm", { name: "Report" })).toContain("нельзя");
+    expect(russian("connections.skill.editOne", { owner: "Pi", count: 2 })).toContain("2");
+    expect(russian("connections.appsFoot")).toContain("остаются на этом компьютере");
+    expect(russian("connections.preview.uncertain")).toContain("не повторяйте импорт");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
