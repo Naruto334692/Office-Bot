@@ -250,6 +250,19 @@ describe("translations", () => {
     expect(russian("connectors.secrets.nameHint")).toContain("только заглавные латинские буквы");
   });
 
+
+  it("translates computer operation indicators and user handoff states", () => {
+    const russian = createTranslator("ru");
+    expect(russian("computerGuard.pausedActivity")).toContain("3 секунды");
+    expect(russian("computerGuard.pausedLocked")).toContain("после разблокировки");
+    expect(russian("computerGuard.stopHint", { key: "Esc" })).toContain("Esc");
+    expect(russian("computerHandoff.say.accessibility.darwin")).toContain("Универсальный доступ");
+    expect(russian("computerHandoff.say.screen_recording.darwin")).toContain("Запись экрана");
+    expect(russian("computerHandoff.say.window_minimized.win32", { app: "Editor" })).toContain("панели задач");
+    expect(russian("computerHandoff.say.window_other_space.darwin", { app: "Editor" })).toContain("рабочем столе");
+    expect(russian("computerHandoff.result.cancelled")).toContain("карточка отменена");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
