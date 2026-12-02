@@ -108,6 +108,35 @@ describe("translations", () => {
     expect(russian("tool.calendar_create_event")).toContain("календаря");
   });
 
+
+  it("translates team import and export while preserving trust boundaries", () => {
+    const russian = createTranslator("ru");
+    expect(russian("teams.sourceReview")).toContain("не считается доверенным");
+    expect(russian("teams.sourceReview")).toContain("не запускаются автоматически");
+    expect(russian("teams.permissions")).toContain("не импортируются");
+    expect(russian("teams.provenanceUnverified")).toContain("Источник не проверен");
+    expect(russian("teams.uncertain")).toContain("не подтверждён");
+    expect(russian("teams.count", { bots: 2, groups: 1 })).toContain("ботов: 2");
+  });
+
+  it("requires explicit acceptance for routine proposals", () => {
+    const russian = createTranslator("ru");
+    expect(russian("routineProposal.note")).toContain("только после вашего подтверждения");
+    expect(russian("routineProposal.declined")).toContain("не создавалась");
+    expect(russian("routineProposal.blocked")).toContain("нельзя");
+    expect(russian("routineProposal.field.preauth")).toContain("разрешение");
+  });
+
+  it("keeps knowledge sources read-only and respects source permissions", () => {
+    const russian = createTranslator("ru");
+    expect(russian("knowledge.readOnlyNote")).toContain("не изменяют");
+    expect(russian("knowledge.notionNote")).toContain("разрешениями");
+    expect(russian("knowledge.error.reference_denied")).toContain("не обходит запрет");
+    expect(russian("knowledge.error.vault_unreadable")).toContain("нет разрешения");
+    expect(russian("knowledge.error.reference_unknown")).toContain("не нажимайте повторно");
+    expect(russian("knowledge.origin.obsidian", { path: "Notes" })).toContain("Notes");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
