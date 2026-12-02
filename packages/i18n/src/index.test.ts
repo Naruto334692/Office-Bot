@@ -230,6 +230,26 @@ describe("translations", () => {
     expect(russian("teams.unsafe")).toContain("Импорт отклонён");
   });
 
+
+  it("keeps saved website passwords and authenticator secrets hidden from Bots", () => {
+    const russian = createTranslator("ru");
+    expect(russian("credentials.intro")).toContain("Бот и модель никогда их не видят");
+    expect(russian("credentials.totpHint")).toContain("не видит секрет");
+    expect(russian("credentials.botsHint")).toContain("не видят эту запись");
+    expect(russian("credentials.revealFailed")).toContain("Пароль остался скрытым");
+    expect(russian("credentials.card.secretNote")).toContain("Бот не видит пароль");
+    expect(russian("credentials.capture.body", { site: "example.com", account: "user" })).toContain("example.com");
+  });
+
+  it("translates encrypted access tokens and their assignment boundaries", () => {
+    const russian = createTranslator("ru");
+    expect(russian("connectors.secrets.subtitle")).toContain("в зашифрованном виде");
+    expect(russian("connectors.secrets.valuePlaceholder")).toContain("нельзя будет просмотреть");
+    expect(russian("connectors.secrets.assignment.bots")).toBe("Выбрать ботов");
+    expect(russian("connectors.secrets.deleteConfirm", { name: "GITHUB_TOKEN" })).toContain("Отменить удаление нельзя");
+    expect(russian("connectors.secrets.nameHint")).toContain("только заглавные латинские буквы");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
