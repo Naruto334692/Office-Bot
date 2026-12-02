@@ -209,6 +209,27 @@ describe("translations", () => {
     expect(russian("connections.preview.uncertain")).toContain("не повторяйте импорт");
   });
 
+
+  it("translates built-in role updates without overwriting user-owned settings", () => {
+    const russian = createTranslator("ru");
+    expect(russian("builtin.role.permissionsNote")).toContain("только ужесточаются");
+    expect(russian("builtin.role.permissionsNote")).toContain("требуют подтверждения");
+    expect(russian("builtin.template.note")).toContain("не выполняются");
+    expect(russian("builtin.profile.normsReplaceHint")).toContain("только правила работы");
+    expect(russian("builtin.profile.normsReplaceHint")).toContain("останутся без изменений");
+    expect(russian("builtin.update.fixedBot")).toContain("не изменятся");
+    expect(russian("builtin.update.provenanceNone")).toContain("изменённым вами");
+  });
+
+  it("keeps imported role scripts and permission restrictions explicit", () => {
+    const russian = createTranslator("ru");
+    expect(russian("teams.untrusted")).toContain("не считается доверенным");
+    expect(russian("teams.untrusted")).toContain("каждый запуск");
+    expect(russian("teams.permissionNotes")).toContain("только ужесточать");
+    expect(russian("teams.networkDropped")).toContain("не импортируются");
+    expect(russian("teams.unsafe")).toContain("Импорт отклонён");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
