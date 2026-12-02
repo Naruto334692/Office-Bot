@@ -164,6 +164,38 @@ describe("translations", () => {
     expect(russian("workflows.outsideFolder")).toContain("только в режиме чтения");
   });
 
+
+  it("translates scheduled routines while preserving timing and missed-run rules", () => {
+    const russian = createTranslator("ru");
+    expect(russian("routines.cronError.minimum")).toContain("5 минут");
+    expect(russian("routines.once.nonexistent")).toContain("не будет автоматически перенесено");
+    expect(russian("routines.once.note")).toContain("при ошибке повторного запуска не будет");
+    expect(russian("routines.missedTooOld")).toContain("более 24 часов");
+    expect(russian("routines.timezoneNote")).toContain("автоматически не меняется");
+    expect(russian("routines.status.skipped_overlap")).toContain("предыдущий запуск не завершён");
+    expect(russian("routines.timelinePoint", { bot: "Pi", task: "Отчёт", time: "09:00", status: "Готово" })).toContain("Pi");
+  });
+
+  it("preserves routine permission, budget and side-effect safeguards", () => {
+    const russian = createTranslator("ru");
+    expect(russian("routines.preauthNote")).toContain("нельзя разрешить заранее");
+    expect(russian("routines.paidImage.note")).toContain("плату за каждую генерацию");
+    expect(russian("routines.paidImage.note")).toContain("сетевом списке разрешений");
+    expect(russian("routines.trialSetupNote")).toContain("будет выполнена по-настоящему");
+    expect(russian("routines.trialSetupNote")).toContain("всё равно будут запрашивать подтверждение");
+    expect(russian("routines.trialNote")).toContain("не сохраняется автоматически");
+    expect(russian("routines.monitorNote")).toContain("только для чтения");
+    expect(russian("routines.workspaceUnavailable")).toContain("Выберите её заново");
+  });
+
+  it("does not automatically repeat uncertain scheduled deliveries", () => {
+    const russian = createTranslator("ru");
+    expect(russian("routines.ledger.delivery.unknown")).toContain("автоматической повторной отправки не будет");
+    expect(russian("routines.ledger.delivery.duplicate")).toContain("повторная отправка не выполнялась");
+    expect(russian("routines.uncertain")).toContain("чтобы не отправить запрос повторно");
+    expect(russian("routines.resumeRun.unavailable")).toContain("только для неудачных");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
