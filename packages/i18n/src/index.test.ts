@@ -137,6 +137,20 @@ describe("translations", () => {
     expect(russian("knowledge.origin.obsidian", { path: "Notes" })).toContain("Notes");
   });
 
+
+  it("translates browser teaching while preserving recording privacy", () => {
+    const russian = createTranslator("ru");
+    expect(russian("teach.startNote")).toContain("Записываются только");
+    expect(russian("teach.startNote")).toContain("не содержимое");
+    expect(russian("teach.pauseNote")).toContain("приостановите запись");
+    expect(russian("teach.reviewNote")).toContain("Удалите всё");
+    expect(russian("teach.step.typeSecret", { target: "Password" })).toContain("содержимое не записано");
+    expect(russian("teach.needsNote", { name: "Pi" })).toContain("по-прежнему");
+    expect(russian("teach.trialStarted")).toContain("запросит у вас разрешение");
+    expect(russian("teach.saveFirstTrial")).toContain("пробный запуск");
+    expect(russian("teach.resumeRecording", { name: "Pi", count: 7 })).toContain("7");
+  });
+
   it("uses grammatical Russian count labels with the available plural forms", () => {
     expect(t("receipt.chip.files", { count: 1 }, "ru")).toBe("Изменён файл: 1");
     expect(t("receipt.chip.files", { count: 2 }, "ru")).toBe("Изменено файлов: 2");
